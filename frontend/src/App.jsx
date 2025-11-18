@@ -5,7 +5,6 @@ import SignUpPage from "./pages/SignUpPage";
 import { useAuthStore } from "./store/useAuthStore";
 import { useEffect } from "react";
 import PageLoader from "./components/PageLoader";
-// import BrandHeader from "./components/BrandHeader";
 
 import { Toaster } from "react-hot-toast";
 
@@ -20,7 +19,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-2 sm:p-4 overflow-hidden relative">
-      {/* <BrandHeader /> */}
       <Routes>
         <Route path="/" element={authUser ? <ChatPage /> : <Navigate to={"/login"} />} />
         <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to={"/"} />} />

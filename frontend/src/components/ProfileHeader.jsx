@@ -24,7 +24,6 @@ function ProfileHeader({ toggleSidebar }) {
   return (
     <div className="p-6 pt-2 border-b border-slate-700/50 flex items-center justify-between">
       <div className="flex items-center gap-3">
-        {/* Hamburger for mobile */}
         {toggleSidebar && (
           <button
             className="sm:hidden text-slate-200 mr-2"
@@ -36,7 +35,6 @@ function ProfileHeader({ toggleSidebar }) {
           </button>
         )}
 
-        {/* Avatar */}
         <div className="avatar online">
           <button
             className="size-14 rounded-full overflow-hidden relative group"
@@ -60,7 +58,6 @@ function ProfileHeader({ toggleSidebar }) {
           />
         </div>
 
-        {/* User info */}
         <div>
           <h3 className="text-slate-200 font-medium text-base max-w-[180px] truncate">
             {authUser.fullName}
@@ -69,7 +66,6 @@ function ProfileHeader({ toggleSidebar }) {
         </div>
       </div>
 
-      {/* Logout */}
       <div className="flex gap-4 items-center">
         <button
           className="text-slate-400 hover:text-slate-200 transition-colors"

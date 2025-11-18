@@ -14,7 +14,6 @@ function ChatPage() {
   const { activeTab, selectedUser } = useChatStore();
 
   return (
-    // Outer container
     <div className="relative w-full max-w-6xl h-[800px] flex flex-col items-center">
       
       <div className="w-full max-w-6xl"> 
@@ -22,14 +21,12 @@ function ChatPage() {
       </div>
 
       <BorderAnimatedContainer>
-        {/* LEFT SIDE: CHATS/CONTACTS LIST */}
         <div
           className={`
             w-full md:w-80 bg-slate-800/50 backdrop-blur-sm flex flex-col 
             ${selectedUser ? "hidden md:flex" : "flex"} 
           `}
         >
-          {/* ProfileHeader will need top margin to clear the BrandHeader */}
           <ProfileHeader /> 
           <ActiveTabSwitch />
 
@@ -38,14 +35,12 @@ function ChatPage() {
           </div>
         </div>
 
-        {/* RIGHT SIDE: CHAT CONTAINER */}
         <div
           className={`
             flex-1 flex flex-col bg-slate-900/50 backdrop-blur-sm 
             ${selectedUser ? "flex" : "hidden md:flex"}
           `}
         >
-          {/* Back Button for Mobile: Visible only when a chat is open (selectedUser is truthy) */}
           {selectedUser && <BackButton />}
 
           {selectedUser ? <ChatContainer /> : <NoConversationPlaceholder />}

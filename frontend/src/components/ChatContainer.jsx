@@ -49,14 +49,12 @@ function ChatContainer() {
           <div className="max-w-3xl mx-auto space-y-10">
             {Object.keys(groupedMessages).map((dateKey) => (
               <div key={dateKey} className="space-y-6">
-                {/* DATE LABEL */}
                 <div className="flex justify-center">
                   <div className="px-4 py-1 text-xs rounded-full bg-slate-700/40 text-slate-300">
                     {groupedMessages[dateKey][0].formattedDateLabel()}
                   </div>
                 </div>
 
-                {/* MESSAGES FOR THAT DATE */}
                 {groupedMessages[dateKey].map((msg) => (
                   <div
                     key={msg._id}
@@ -70,7 +68,6 @@ function ChatContainer() {
                       }`}
                     >
                       {msg.hasImage() && (
-                        // Limit image width on mobile to prevent overflow
                         <img
                           src={msg.image}
                           alt="Shared"
