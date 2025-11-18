@@ -1,8 +1,9 @@
 // src/lib/apiClient.js
 export const BASE_URL = import.meta.env.VITE_API_URL;
 
+const API_URL=BASE_URL+"/api";
 export async function apiClient(endpoint, options = {}) {
-  const url = `${BASE_URL}${endpoint}`;
+  const url = `${API_URL}${endpoint}`;
 
   const config = {
     method: options.method || "GET",
@@ -16,18 +17,16 @@ export async function apiClient(endpoint, options = {}) {
 
   const response = await fetch(url, config);
 
-  // --- SAFE JSON HANDLING ----------------
   let data = null;
-  const text = await response.text(); // always succeeds
+  const text = await response.text(); 
 
   if (text) {
     try {
       data = JSON.parse(text);
     } catch {
-      data = null; // ignore invalid JSON
+      data = null; 
     }
   }
-  // ---------------------------------------
 
   if (!response.ok) {
     throw {
