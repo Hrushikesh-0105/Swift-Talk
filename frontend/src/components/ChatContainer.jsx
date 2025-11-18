@@ -52,7 +52,7 @@ function ChatContainer() {
                 {/* DATE LABEL */}
                 <div className="flex justify-center">
                   <div className="px-4 py-1 text-xs rounded-full bg-slate-700/40 text-slate-300">
-                    {chatMessages[0].formattedDateLabel(dateKey)}
+                    {groupedMessages[dateKey][0].formattedDateLabel()}
                   </div>
                 </div>
 
